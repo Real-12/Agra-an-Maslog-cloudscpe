@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maslog &amp; Agra-an — Infographic &amp; Layout Studio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+<!-- TOP HEADER NAVIGATION -->
+<header class="top-nav">
+  <div class="nav-inner">
+
+    <!-- LOGO -->
+    <button type="button" class="logo-btn"
+            onclick="goToScreen(0)"
+            aria-label="Go to Welcome Screen">
+      <img src="images/cloudscape-logo.png"
+           alt="Cloudscape Logo"
+           class="header-logo">
+
+      <div class="logo-text">
+        <strong>CLOUD SCAPE HOMEPAGE</strong>
+        <span>Infographics &amp; Layout Studio</span>
+      </div>
+    </button>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="nav-links">
+      <button class="nav-link" onclick="goToScreen(1)">Portfolio</button>
+      <button class="nav-link" onclick="goToScreen(2)">Our Works</button>
+      <button class="nav-link" onclick="goToScreen(3)">Services</button>
+      <button class="nav-link" onclick="goToScreen(4)">About Us</button>
+      <button class="nav-link" onclick="goToScreen(5)">Contacts</button>
+    </nav>
+
+      <!-- NOTIFICATION BELL -->
+     <div class="nav-actions">
+
+    <div class="user-pill">
+        <span class="dot"></span>
+        <span id="headerUsername">Guest Visitor</span>
+    </div>
+
+    <div class="notification-wrapper">
+        <!-- Keep your existing notification bell and dropdown here -->
+    </div>
+
+    <button
+        type="button"
+        class="btn-outline"
+        id="authActionBtn"
+        onclick="handleHeaderAuth()">
+        Log in
+    </button>
+
+</div>
+        <button type="button"
+                class="notification-btn"
+                id="notificationBtn"
+                aria-label="Open notifications">
+          🔔
+          <span class="notification-count"
+                id="notificationCount">3</span>
+        </button>
+
+        <div class="notification-dropdown"
+             id="notificationDropdown">
+
+          <div class="notification-header">
+            <strong>Notifications</strong>
+            <button type="button" id="markAllRead">
+              Mark all as read
+            </button>
+          </div>
+
+          <div class="notification-list" id="notificationList">
+
+            <div class="notification-item unread">
+              <span class="notification-icon">📩</span>
+              <div>
+                <strong>New commission request</strong>
+                <p>You have a new project inquiry.</p>
+                <small>Just now</small>
+              </div>
+            </div>
+
+            <div class="notification-item unread">
+              <span class="notification-icon">👀</span>
+              <div>
+                <strong>New visitor</strong>
+                <p>Someone visited your portfolio.</p>
+                <small>Recently</small>
+              </div>
+            </div>
+
+            <div class="notification-item unread">
+              <span class="notification-icon">🎨</span>
+              <div>
+                <strong>Welcome to Cloud Space!</strong>
+                <p>Your creative studio is ready.</p>
+                <small>Today</small>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="notification-empty" id="notificationEmpty">
+            You're all caught up!
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- MAIN SCREEN VIEWPORT -->
+<main class="main-stage">
+
+  <!-- SCREEN 01: WELCOME -->
+  <section class="screen active" id="screen-0" aria-labelledby="welcome-heading">
+
+    <div class="welcome-grid">
+
+      <!-- LEFT SIDE -->
+      <div class="welcome-left">
+        <h1 class="display-title" id="welcome-heading">
+    WELCOME USER!
+</h1>
+
+        <p class="lead-text">
+          Access our curated visual archive, request custom infographic designs,
+          or commission multi-page editorial layouts tailored to your needs.
+        </p>
+
+        <div class="welcome-preview-card">
+          <div>
+            <strong>Studio Commission Desk</strong>
+            <span>Average turnaround: 3–5 business days</span>
+          </div>
+
+          <button type="button" class="btn-ghost" onclick="goToScreen(1)">
+            Preview Studio &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: LOGIN / SIGNUP -->
+      <div class="auth-card">
+
+        <!-- LOGIN AND SIGNUP TABS -->
+        <div class="auth-tabs" role="tablist">
+
+          <button type="button"
+                  class="auth-tab active"
+                  id="tabLogin"
+                  onclick="switchAuthMode('login')">
+            Log In
+          </button>
+
+          <button type="button"
+                  class="auth-tab"
+                  id="tabSignup"
+                  onclick="switchAuthMode('signup')">
+            Sign Up
+          </button>
+
+        </div>
+
+        <!-- AUTHENTICATION FORM -->
+        <form id="authForm" onsubmit="submitAuth(event)">
+
+          <!-- FULL NAME: ONLY VISIBLE DURING SIGNUP -->
+          <div class="form-group" id="nameFieldGroup" style="display: none;">
+            <label for="authName">Full Name</label>
+            <input type="text"
+                   id="authName"
+                   placeholder="e.g., Juan..."
+            />
+          </div>
+
+          <!-- EMAIL ADDRESS -->
+          <div class="form-group">
+            <label for="authEmail">Email Address</label>
+            <input type="email"
+                   id="authEmail"
+                   placeholder="you@studio.com"
+                   required />
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="form-group">
+            <label for="authPassword">Password</label>
+            <input type="password"
+                   id="authPassword"
+                   placeholder="••••••••"
+                   required />
+          </div>
+
+          <!-- LOGIN / CREATE ACCOUNT BUTTON -->
+          <button type="submit"
+                  class="btn-email btn-full"
+                  id="authSubmitBtn">
+            Log In
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- SCREEN 02: PORTFOLIO -->
+  <section class="screen" id="screen-1" aria-labelledby="portfolio-heading">
+
+    <div class="screen-topbar">
+      <div class="screen-nav-controls">
+        <button type="button" class="arrow-btn" onclick="prevScreen()" aria-label="Previous Screen">&lt;</button>
+        <span class="screen-step">02 / 06</span>
+        <button type="button" class="arrow-btn" onclick="nextScreen()" aria-label="Next Screen">&gt;</button>
+      </div>
+
+      <div class="topbar-right"></div>
+    </div>
+
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Selected Archive</span>
+        <h2 class="section-title" id="portfolio-heading">OUR PORTFOLIO EXAMPLES</h2>
+      </div>
+
+    <div class="portfolio-grid" id="portfolioGrid">
+      <!-- Populated dynamically by script.js -->
+    </div>
+
+  </section>
+
+
+  <!-- SCREEN 03: OUR WORKS -->
+  <section class="screen" id="screen-2" aria-labelledby="works-heading">
+
+    <div class="screen-topbar">
+      <div class="screen-nav-controls">
+        <button type="button" class="arrow-btn" onclick="prevScreen()" aria-label="Previous Screen">&lt;</button>
+        <span class="screen-step">03 / 06</span>
+        <button type="button" class="arrow-btn" onclick="nextScreen()" aria-label="Next Screen">&gt;</button>
+      </div>
+    </div>
+
+    <div class="works-stage">
+      <button type="button" class="side-arrow" onclick="cycleWork(-1)" aria-label="Previous Project">&lt;</button>
+
+      <div class="works-frame" id="worksFrame">
+        <!-- Populated dynamically by script.js -->
+      </div>
+
+      <button type="button" class="side-arrow" onclick="cycleWork(1)" aria-label="Next Project">&gt;</button>
+    </div>
+
+  </section>
+
+
+  <!-- SCREEN 04: SERVICES -->
+  <section class="screen" id="screen-3" aria-labelledby="services-heading">
+
+    <div class="screen-topbar">
+      <div class="screen-nav-controls">
+        <button type="button" class="arrow-btn" onclick="prevScreen()" aria-label="Previous Screen">&lt;</button>
+        <span class="screen-step">04 / 06</span>
+        <button type="button" class="arrow-btn" onclick="nextScreen()" aria-label="Next Screen">&gt;</button>
+      </div>
+      <span class="eyebrow">Affordable Design Services</span>
+    </div>
+
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">What We Craft</span>
+        <h2 class="section-title" id="services-heading">OUR SERVICES</h2>
+      </div>
+
+      <p class="section-sub">
+        Creative and affordable visual designs made for students, schools, and small projects.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- SERVICE 01 -->
+      <article class="service-card">
+        <span class="service-tag">01 • Infographics</span>
+        <h3>Poster-Style Infographics</h3>
+        <p>
+          Eye-catching infographic posters that turn information and ideas
+          into creative, easy-to-understand visuals.
+        </p>
+
+        <ul class="service-list">
+          <li>Creative layouts and typography</li>
+          <li>Custom colors, icons, and illustrations</li>
+          <li>2 rounds of revisions</li>
+        </ul>
+
+        <div class="service-footer">
+          <span class="price">From ₱150</span>
+          <button type="button" class="btn-primary" onclick="selectService('Poster-Style Infographics')">Select Service</button>
+        </div>
+      </article>
+
+      <!-- SERVICE 02 -->
+      <article class="service-card featured">
+        <span class="service-tag">02 • Extended Layouts</span>
+        <h3>Long-Format Infographics</h3>
+        <p>
+          Vertical infographic designs that organize longer topics into a
+          clear, engaging, and visually appealing layout.
+        </p>
+
+        <ul class="service-list">
+          <li>Extended vertical layouts</li>
+          <li>Organized text and visual elements</li>
+          <li>2 rounds of revisions</li>
+        </ul>
+
+        <div class="service-footer">
+          <span class="price">From ₱250</span>
+          <button type="button" class="btn-primary" onclick="selectService('Long-Format Infographics')">Select Service</button>
+        </div>
+      </article>
+
+      <!-- SERVICE 03 -->
+      <article class="service-card">
+        <span class="service-tag">03 • Posters &amp; Flyers</span>
+        <h3>Poster &amp; Flyer Design</h3>
+        <p>
+          Simple yet attractive posters and flyers for school events,
+          announcements, campaigns, and promotions.
+        </p>
+
+        <ul class="service-list">
+          <li>School event and promotional designs</li>
+          <li>Digital and print-ready layouts</li>
+          <li>2 rounds of revisions</li>
+        </ul>
+
+        <div class="service-footer">
+          <span class="price">From ₱100</span>
+          <button type="button" class="btn-primary" onclick="selectService('Poster & Flyer Design')">Select Service</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- SCREEN 05: ABOUT US -->
+  <section class="screen" id="screen-4" aria-labelledby="about-heading">
+
+    <div class="screen-topbar">
+      <div class="screen-nav-controls">
+        <button type="button" class="arrow-btn" onclick="prevScreen()" aria-label="Previous Screen">&lt;</button>
+        <span class="screen-step">05 / 06</span>
+        <button type="button" class="arrow-btn" onclick="nextScreen()" aria-label="Next Screen">&gt;</button>
+      </div>
+      <span class="eyebrow">Meet the Creators</span>
+    </div>
+
+    <div class="about-grid">
+
+      <!-- LEFT SIDE: ABOUT DESCRIPTION -->
+      <div class="about-content">
+
+        <p class="hello-user">CLOUDSCAPE • STUDENT DESIGN STUDIO</p>
+
+        <h2 class="section-title" id="about-heading">ABOUT US</h2>
+
+        <p class="lead-text">
+          We are Bachelor of Science in Entertainment 
+          and Multimedia Computing major in Digital Animation 
+          Technology (BSEMC-DAT) students from the College of 
+          Technologies at Bukidnon State University.
+        </p>
+
+        <p class="lead-text">
+          As aspiring multimedia artists and digital
+          animators, we are passionate about creativity,
+          design, and visual storytelling. We continuously
+          improve our skills in digital illustration,graphic
+          design, animation, and multimedia production to 
+          turn ideas into meaningful visual creations.
+        </p>
+
+        <p class="lead-text">
+         Through Cloudscape, we aim to showcase our 
+         creativity, share our works, and offer affordable,
+         quality infographic design services that present
+         information in a clear, engaging, and 
+         visually appealing way.
+        </p>
+
+        <p class="lead-text">
+         Our goal is to transform ideas into captivating 
+         visual experiences while continuing to learn, 
+         develop our talents, and grow as future 
+         professionals in the multimedia industry.
+        </p>
+
+      </div>
+
+      <!-- RIGHT SIDE: TEAM ID CARDS -->
+      <div class="team-profiles">
+
+        <div class="team-heading">
+          <span class="eyebrow">THE PEOPLE BEHIND CLOUDSCAPE</span>
+          <h3>Meet BSEMC-DAT Students</h3>
+        </div>
+
+        <div class="team-id-container">
+
+          <!-- MEMBER 01 -->
+          <div class="team-id-card">
+
+            <div class="id-card-header">
+              CLOUDSCAPE • CREATIVE TEAM
+            </div>
+
+            <img src="images/member1.jpg"
+                 alt="Jeivy Maslog"
+                 class="id-photo" />
+
+            <div class="id-card-info">
+              <h3>Jeivy Maslog</h3>
+              <p>BSEMC - Digital Animation Technology</p>
+              <p>Multimedia Artist(student)</p>
+            </div>
+
+            <div class="id-card-footer">
+              TEAM MEMBER 01
+            </div>
+
+          </div>
+
+          <!-- MEMBER 02 -->
+          <div class="team-id-card">
+
+            <div class="id-card-header">
+              CLOUDSCAPE • CREATIVE TEAM
+            </div>
+
+            <img src="images/member2.jpg"
+                 alt="Real Agra-an"
+                 class="id-photo" />
+
+            <div class="id-card-info">
+              <h3>Real Agra-an</h3>
+              <p>BSEMC - Digital Animation Technology</p>
+              <p>Multimedia Artist(student)</p>
+            </div>
+
+            <div class="id-card-footer">
+              TEAM MEMBER 02
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SCREEN 06: CONTACTS -->
+  <section class="screen" id="screen-5" aria-labelledby="contacts-heading">
+
+    <div class="contacts-grid">
+
+      <!-- LEFT SIDE: CONTACT INFORMATION -->
+      <div class="contact-info">
+
+        <span class="eyebrow">Get in Touch</span>
+        <h2 class="section-title" id="contacts-heading">CONTACTS</h2>
+
+        <p class="lead-text">
+          Ready to commission an infographic or publication layout?
+          Send your project brief or contact us through our studio channels below.
+        </p>
+
+        <div class="contact-cards">
+
+          <div class="contact-chip">
+            <div>
+              <small>Studio Email</small>
+              <strong>cloudy@maslog-agraan.studio</strong>
+            </div>
+
+            <button type="button"
+                    class="btn-ghost"
+                    onclick="copyText('cloudy@maslog-agraan.studio')">
+              Copy
+            </button>
+          </div>
+
+          <div class="contact-chip">
+            <div>
+              <small>Direct Line / Viber / WhatsApp</small>
+              <strong>+63 905 650 3826</strong>
+            </div>
+
+            <button type="button"
+                    class="btn-ghost"
+                    onclick="copyText('+63 917 555 0194')">
+              Copy
+            </button>
+          </div>
+
+          <div class="contact-chip">
+            <div>
+              <small>Studio Hours</small>
+              <strong>Mon – Sat, 9:00 AM – 6:00 PM</strong>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      
+<!-- RIGHT SIDE: COMMISSION FORM -->
+<form class="commission-form"
+      id="commissionForm"
+      onsubmit="submitCommission(event)">
+
+  <h3>Commission Brief</h3>
+
+  <div class="form-row">
+
+    <div class="form-group">
+      <label for="clientName">Your Name</label>
+      <input type="text"
+             id="clientName"
+             name="clientName"
+             placeholder="Your full name"
+             required />
+    </div>
+
+    <div class="form-group">
+      <label for="clientEmail">Email Address</label>
+      <input type="email"
+             id="clientEmail"
+             name="clientEmail"
+             placeholder="name@example.com"
+             required />
+    </div>
+
+  </div>
+
+  <div class="form-row">
+
+    <div class="form-group">
+      <label for="serviceSelect">Service Needed</label>
+      <select id="serviceSelect" name="serviceSelect" required>
+        <option value="" disabled selected>Select a service</option>
+        <option value="Poster-Style Infographics">Poster-Style Infographics</option>
+        <option value="Long-Format Infographics">Long-Format Infographics</option>
+        <option value="Poster & Flyer Design">Poster &amp; Flyer Design</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="deadlineInput">Target Deadline</label>
+      <input type="date"
+             id="deadlineInput"
+             name="deadlineInput" />
+    </div>
+
+  </div>
+
+  <div class="form-group">
+    <label for="projectNotes">Project Details</label>
+    <textarea id="projectNotes"
+              name="projectNotes"
+              rows="4"
+              placeholder="Describe your project, preferred size, content, and design references..."
+              required></textarea>
+  </div>
+
+  <button type="submit" class="btn-primary btn-full">
+    Send Commission Request
+  </button>
+
+</form>
+
+</div> <!-- Closes contacts-grid -->
+</section> <!-- Closes screen-5 -->
+
+<!-- CLOUDSCAPE WEBSITE FOOTER -->
+<footer class="site-footer">
+  <div class="footer-content">
+
+    <div class="footer-brand">
+      <h3>CLOUD SCAPE</h3>
+      <p>Creative visuals. Meaningful stories.</p>
+      <span>Student Design Studio</span>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#" onclick="goToScreen(0); return false;">Home</a>
+      <a href="#" onclick="goToScreen(1); return false;">Portfolio</a>
+      <a href="#" onclick="goToScreen(2); return false;">Our works</a>
+      <a href="#" onclick="goToScreen(4); return false;">Services</a>
+      <a href="#" onclick="goToScreen(5); return false;">About Us</a>
+      <a href="#" onclick="goToScreen(6); return false;">Contact</a>
+    
+      
+    </div>
+
+    <div class="footer-contact">
+      <h4>Get in Touch</h4>
+      <p>cloudy@maslog-agraan.studio</p>
+      <p>+63 905 650 3826</p>
+      <p>Mon – Sat, 9 AM – 6 PM</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Cloudscape. All Rights Reserved.</p>
+    <p>Designed by Maslog &amp; Agra-an</p>
+  </div>
+
+</footer>
+
+</main> <!-- Closes main-stage -->
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">Notification message</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
